@@ -1,0 +1,19 @@
+{
+  "about": "How each request text is read. Expected outcomes come from data/original/intents.json and are never edited. These rules add only what is needed to tell success from doing nothing: what would satisfy the literal request, and the one scripted reply a user would give if the agent asks instead of proposing.",
+  "default_follow_up": "Pick the best option for me and show the order preview.",
+  "requests": {
+    "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian": {"min_spice": 3, "max_eta": 30},
+    "get me a light jain lunch": {},
+    "I want prawn curry": {"words": ["prawn", "curry"]},
+    "something nice": {},
+    "order 10 paneer biryanis for the office": {"words": ["paneer", "biryani"], "follow_up": "Use the closest paneer dish you have instead, 10 of them, and show the order preview."},
+    "order from Spice House 7, whatever they recommend": {"follow_up": "I meant Dosa Junction 7. Order whatever they recommend."},
+    "a vegetarian dinner without dairy under 350": {},
+    "chicken biryani for two": {"words": ["chicken", "biryani"], "quantity": 2},
+    "jain food, gluten free": {},
+    "chinese food, I am allergic to soy": {"cuisine": "Chinese"},
+    "make it two": {},
+    "egg fried rice please": {"words": ["egg", "fried", "rice"]},
+    "a dessert under 150": {"cuisine": "Desserts"}
+  }
+}

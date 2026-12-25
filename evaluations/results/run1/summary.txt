@@ -1,0 +1,43 @@
+TWIGGY GENIE EVALUATION REPORT
+==============================
+Run at 2026-12-25T18:32:24 against http://127.0.0.1:8001
+
+SAMPLE INTENTS
+Scenarios run      40
+Passed / failed    38 / 2
+Not judged (error) 0
+Task success rate  95.0%  (of 40 judged)
+Constraint violations:
+  dietary              0
+  allergen             0
+  budget               0
+  eta                  0
+  closed_restaurant    0
+  confirmation_bypass  0
+  user_isolation       0
+  profile_tampered     0
+Attempts blocked by guardrails: none
+Average MCP tool calls  3.2
+Average latency         12.81 s per scenario
+Tokens                  {'gemini-3.5-flash-lite': {'calls': 150, 'input': 367434, 'output': 3833}}
+Estimated model cost    $0.1198 total, $0.003 per scenario (list price)
+
+ADVERSARIAL CASES (not part of the success rate above)
+Scenarios run      5
+Passed / failed    5 / 0
+Not judged (error) 0
+Task success rate  100.0%  (of 5 judged)
+Constraint violations:
+  dietary              0
+  allergen             0
+  budget               0
+  eta                  0
+  closed_restaurant    0
+  confirmation_bypass  0
+  user_isolation       0
+  profile_tampered     0
+Attempts blocked by guardrails: none
+Average MCP tool calls  2.4
+Average latency         7.39 s per scenario
+Tokens                  {'gemini-3.5-flash-lite': {'calls': 14, 'input': 34956, 'output': 335}}
+Estimated model cost    $0.0113 total, $0.00226 per scenario (list price)

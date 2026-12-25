@@ -1,0 +1,9 @@
+{
+  "source": "https://aistudio.google.com/docs/pricing",
+  "retrieved": "2026-12-24",
+  "note": "Paid-tier list prices in USD per 1M tokens; output includes thinking tokens. The gemini-3.8-flash price doubles on 2027-01-01. A free-tier key is not billed.",
+  "usd_per_million_tokens": {
+    "gemini-3.8-flash": {"input": 0.75, "output": 3.75},
+    "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50}
+  }
+}
