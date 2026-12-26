@@ -231,3 +231,18 @@ flowchart LR
 
 The service is replaceable: all lasting data is in the database. It runs as a single instance
 because chat history and the simulator live in the process.
+
+## 13. Trade-offs
+
+| Decision | Why | Cost |
+|---|---|---|
+| Confirmation ID stored and checked by the server | A prompt cannot forge, reuse or outlive it | One extra call before every order |
+| Server cannot see the human's "yes" | MCP carries only tool calls; the web agent enforces it | An external client could preview and place without asking |
+| Profile budget warns, stated budget blocks | A usual budget is a preference; "under 300" is an instruction | An external client must pass `max_total` to make a budget binding |
+| Agent calls its own MCP server | One tool surface for Genie and outside assistants | A little latency |
+| Stateless MCP | Restarts and new instances need no session recovery | No server-pushed MCP notifications |
+| Chat history in memory | Simple; nothing personal stored in chat logs | Lost on restart; single instance |
+| Pattern matching for spoken limits | Predictable and testable | Misses unusual phrasing |
+| Hiding restaurant descriptions from the model | Injection cannot succeed through text it never sees | Genie cannot describe a restaurant |
+| Polling for order status | Little code, works through any proxy | Up to 4 seconds behind |
+| Free hosting | No cost | Cold start after 15 idle minutes |

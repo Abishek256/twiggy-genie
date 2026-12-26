@@ -12,6 +12,46 @@ AI Engineer (Build) track.
 The app runs on a free plan and sleeps after 15 idle minutes. The first request can take about
 a minute.
 
+## Test login
+| Email | Password | Profile |
+|---|---|---|
+| `judge@example.com` | `TwiggyDemo2026` | Pune, veg, no peanuts, budget ₹500 |
+
+A shared demo account on the live app, so its cart and orders are visible to everyone who uses it.
+For a private user, continue as guest or create an evaluation token (section 17).
+
+## Feature status
+| Requirement | Status | Notes |
+|---|---|---|
+| M1 Auth and profile | Done | Register, log in, guest; address, diet, allergens, default budget |
+| M2 Commerce API | Done | Filters, delivery ETA, order lifecycle with simulator, closed restaurants refused |
+| M3 MCP server | Done | Eight tools with typed input and output schemas, per-user bearer token |
+| M4 Genie agent | Done | Multi-turn edits, clarifying questions, preview and "yes". The evaluation covers quantity edits, not dish swaps |
+| M5 Guardrails in code | Done | Allergens, diet, second approval above ₹2,000, injected text never reaches the model |
+| M6 Evals | Done | All 40 sample requests; results in section 22 |
+| G1 Streaming and tool trace | Partial | Tool calls stream live; the reply text arrives in one piece |
+| G2 Preference memory | Not built | |
+| G3 Live order tracking | Partial | The orders panel refreshes every 4 seconds; nothing is pushed into the chat |
+| Hinglish | Partial | Simple phrases; not measured by the evaluation |
+| Voice, group orders, time or weather suggestions | Not built | |
+
+## AI usage log
+Any AI tool is allowed by the contest rules. This is where it was used.
+
+| Work | Who did it |
+|---|---|
+| Application code, tests, evaluation runner, Dockerfile, documentation | Written by Claude (Anthropic), stage by stage |
+| Running each stage, real-model evaluation runs, deployment to Render and Neon, checks on the live app | Me |
+| Finding problems | Both: my run reports and errors, with AI-assisted reading of the transcripts |
+| Ordering assistant at run time | Gemini (`gemini-3.5-flash-lite` in the deployment and evaluation) |
+
+**Where the output was checked:** automated tests, evaluation runs against the dataset files, and
+reading the replies. The last found what the scorer missed (section 22), including three biryanis
+ordered when two were asked for.
+
+**Where AI is deliberately not used:** allergen and diet rules, totals, confirmation and order
+placement are ordinary code. The model is never offered `place_order`.
+
 ## 1. Overview
 Twiggy Genie is a food delivery backend that an AI assistant can operate. You say "something
 spicy under ₹300, no peanuts, I'm vegetarian"; the agent searches real menus, builds a cart,
