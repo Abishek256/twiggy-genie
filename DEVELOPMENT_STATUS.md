@@ -3,8 +3,8 @@
 **Current stage:** 8 (deployment). Free plan: one Render web service (Docker: web app, API, MCP)
 plus Neon PostgreSQL. Deployed at
 https://twiggy-genie-8cps.onrender.com (health, eval token, 401 on /mcp and a web order checked).
-README.md and ARCHITECTURE.md written. Pending: authenticated MCP check on the public URL
-(`python -m scripts.mcp_check <url>`), final eval reports committed.
+README.md and ARCHITECTURE.md written; authenticated MCP check passed on the public URL; public
+repository https://github.com/Abishek256/twiggy-genie checked. All eight stages complete.
 
 **Stage 7 (evals):** Runner built and checked with scripted models. First Gemini run: 38/40 intents, 5/5 adversarial, 0 violations
 (`evaluations/results/run1-analysis.md`). Run 2: 40/40, but reading the replies found
@@ -37,7 +37,7 @@ Live Gemini terminal chat (user's machine): question for a vague request, order 
 quantity change, preview, approval, placement. Tracking with Gemini not yet tried.
 
 ## Pending
-Authenticated MCP check on the public URL.
+Nothing required.
 
 ## Dataset limits that affect scores
 No vegetarian biryani in Pune, no restaurant called "Spice House 7", no soy-free Chinese dish, no
@@ -63,7 +63,7 @@ open biryani in Bengaluru, no dessert restaurants in Mumbai, Hyderabad or Chenna
 `docs/DATASET_REPORT.md` section 6. `ENFORCE_OPEN_HOURS=false` by default.
 
 ## Next
-1. Run the MCP check on the public URL. 2. Commit and push the documents.
+Keep the service awake and check the Gemini quota before any demo.
 
 ## Run
     python -m venv .venv

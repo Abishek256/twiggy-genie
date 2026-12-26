@@ -79,7 +79,7 @@ analysis is in [docs/DATASET_REPORT.md](docs/DATASET_REPORT.md).
 ## 8. Setup
 Needs Python 3.13 (the version tested), Node 22+ and a Gemini API key.
 
-    git clone <this repository>
+    git clone https://github.com/Abishek256/twiggy-genie.git
     cd twiggy-genie
     python -m venv .venv
     .venv\Scripts\activate          # macOS/Linux: . .venv/bin/activate
@@ -286,8 +286,9 @@ One Docker image serves the web app, API and MCP server.
 The first start imports the dataset. Free-plan limits: [Render](https://render.com/docs/free),
 [Neon](https://neon.com/faqs/free-plan-limits-and-quotas).
 
-Verified on the public URL: health check, evaluation token, rejection of `/mcp` without a token,
-and an order placed through the web app.
+Verified on the public URL (2026-12-26): health check, evaluation token, rejection of `/mcp`
+without a token, an order placed through the web app, and `scripts.mcp_check` (tool listing,
+search, cart, preview, order and tracking over MCP).
 
 ## 25. Security
 Secrets come from environment variables. `.env` files and databases are ignored by git.
