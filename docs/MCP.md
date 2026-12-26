@@ -1,6 +1,6 @@
 # Connecting to the Twiggy MCP server
 
-Endpoint: `http://127.0.0.1:8000/mcp` locally (Streamable HTTP). Public URL: not deployed yet.
+Endpoint: `http://127.0.0.1:8000/mcp` locally (Streamable HTTP). Public URL: `https://twiggy-genie-8cps.onrender.com/mcp`.
 
 ## 1. Get a token
     curl -X POST http://127.0.0.1:8000/api/eval/token \
